@@ -99,11 +99,11 @@ proxy-groups:
     include-all: true
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
     proxies:
-      - "[03] AutoTest"
-      - "[04] Failover"
+      - "[04] AutoTest"
+      - "[05] Failover"
       - DIRECT
 
-  # 游戏专用：整款游戏（对局 UDP、登录认证、BattlEye、启动器）统一走此组。
+  # 游戏对局：塔科夫对局 UDP 流量走此组。
   # 手动选择，避免对局中自动切换节点导致掉线；请固定一个支持 UDP 的低延迟节点。
   - name: "[02] Game"
     type: select
@@ -111,10 +111,18 @@ proxy-groups:
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
     proxies:
       - "[01] Proxy"
-      - "[03] AutoTest"
+      - "[04] AutoTest"
       - DIRECT
 
-  - name: "[03] AutoTest"
+  # 俄区验证：启动器、登录、BattlEye 与游戏 TCP 走俄罗斯/独联体节点，
+  # 通过购买地区（RUS）检查，避免报错 103003。
+  - name: "[03] RU-Auth"
+    type: select
+    include-all: true
+    filter: "(?i)俄罗斯|俄国|莫斯科|圣彼得堡|哈萨克|独联体|(?<![a-z])(ru|kz)(?![a-z])|Russia|Moscow|Kazakhstan"
+    exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
+
+  - name: "[04] AutoTest"
     type: url-test
     include-all: true
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
@@ -122,22 +130,22 @@ proxy-groups:
     interval: 120
     tolerance: 50
 
-  - name: "[04] Failover"
+  - name: "[05] Failover"
     type: fallback
     include-all: true
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 120
 
-  - name: "[05] Google"
+  - name: "[06] Google"
     type: select
     include-all: true
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
     proxies:
       - "[01] Proxy"
-      - "[03] AutoTest"
+      - "[04] AutoTest"
 
-  - name: "[06] Telegram"
+  - name: "[07] Telegram"
     type: url-test
     include-all: true
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
@@ -145,7 +153,7 @@ proxy-groups:
     interval: 300
     tolerance: 50
 
-  - name: "[07] YouTube"
+  - name: "[08] YouTube"
     type: url-test
     include-all: true
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
@@ -153,7 +161,7 @@ proxy-groups:
     interval: 300
     tolerance: 50
 
-  - name: "[08] AI"
+  - name: "[09] AI"
     type: url-test
     include-all: true
     filter: "(?i)(?<![a-z])(us|jp|sg|tw)(?![a-z])|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan"
@@ -162,19 +170,19 @@ proxy-groups:
     interval: 300
     tolerance: 50
 
-  - name: "[09] CatchAll"
+  - name: "[10] CatchAll"
     type: select
     proxies:
       - "[01] Proxy"
-      - "[10] Direct"
+      - "[11] Direct"
 
-  - name: "[10] Direct"
+  - name: "[11] Direct"
     type: select
     proxies:
       - DIRECT
       - "[01] Proxy"
 
-  - name: "[11] Reject"
+  - name: "[12] Reject"
     type: select
     proxies:
       - REJECT
@@ -269,86 +277,89 @@ rules:
   - DOMAIN-KEYWORD,turn,REJECT
   - AND,((NETWORK,UDP),(DST-PORT,19302)),REJECT
 
-  # --- [最高优先级] 逃离塔科夫：整款游戏统一走 [02] Game ---
-  - PROCESS-NAME,EscapeFromTarkov.exe,[02] Game
-  - PROCESS-NAME,EscapeFromTarkov_BE.exe,[02] Game
-  - PROCESS-NAME,BEService.exe,[02] Game
-  - PROCESS-NAME,BEService_x64.exe,[02] Game
-  - PROCESS-NAME,BsgLauncher.exe,[02] Game
-  - DOMAIN-SUFFIX,escapefromtarkov.com,[02] Game
-  - DOMAIN-SUFFIX,battlestategames.com,[02] Game
-  - DOMAIN-SUFFIX,tarkov.com,[02] Game
+  # --- [最高优先级] 逃离塔科夫：对局 UDP 走 [02] Game，启动器/登录/验证走 [03] RU-Auth ---
+  - AND,((PROCESS-NAME,EscapeFromTarkov.exe),(NETWORK,UDP)),[02] Game
+  - AND,((PROCESS-NAME,EscapeFromTarkov_BE.exe),(NETWORK,UDP)),[02] Game
+  - PROCESS-NAME,EscapeFromTarkov.exe,[03] RU-Auth
+  - PROCESS-NAME,EscapeFromTarkov_BE.exe,[03] RU-Auth
+  - PROCESS-NAME,BEService.exe,[03] RU-Auth
+  - PROCESS-NAME,BEService_x64.exe,[03] RU-Auth
+  - PROCESS-NAME,BsgLauncher.exe,[03] RU-Auth
+  - DOMAIN-SUFFIX,escapefromtarkov.com,[03] RU-Auth
+  - DOMAIN-SUFFIX,battlestategames.com,[03] RU-Auth
+  - DOMAIN-SUFFIX,tarkov.com,[03] RU-Auth
+  - DOMAIN-SUFFIX,eft-project.com,[03] RU-Auth
 
   # --- [第二优先级] 特殊覆盖 ---
   - DOMAIN,gateway.icloud.com.cn,[01] Proxy
   - DOMAIN-SUFFIX,browserleaks.com,[01] Proxy
 
   # --- [第三优先级] AI 与 Agents ---
-  - PROCESS-NAME,Antigravity.exe,[08] AI
-  - PROCESS-NAME,Antigravity,[08] AI
-  - PROCESS-NAME,Cursor.exe,[08] AI
-  - PROCESS-NAME,Cursor,[08] AI
-  - PROCESS-NAME,Windsurf.exe,[08] AI
-  - PROCESS-NAME,Windsurf,[08] AI
-  - PROCESS-NAME,Claude.exe,[08] AI
-  - PROCESS-NAME,Claude,[08] AI
-  - PROCESS-NAME,codex.exe,[08] AI
-  - PROCESS-NAME,codex,[08] AI
-  - PROCESS-NAME,hermes.exe,[08] AI
-  - PROCESS-NAME,hermes,[08] AI
-  - RULE-SET,OpenAI_BM7,[08] AI
-  - RULE-SET,Claude_BM7,[08] AI
-  - RULE-SET,Gemini_BM7,[08] AI
-  - DOMAIN-SUFFIX,chatgpt.com,[08] AI
-  - DOMAIN-SUFFIX,openai.com,[08] AI
-  - DOMAIN-SUFFIX,oaistatic.com,[08] AI
-  - DOMAIN-SUFFIX,oaiusercontent.com,[08] AI
-  - DOMAIN-SUFFIX,anthropic.com,[08] AI
-  - DOMAIN-SUFFIX,claude.ai,[08] AI
-  - DOMAIN-SUFFIX,gemini.google.com,[08] AI
-  - DOMAIN-SUFFIX,aistudio.google.com,[08] AI
-  - DOMAIN-SUFFIX,deepmind.com,[08] AI
-  - DOMAIN-SUFFIX,x.ai,[08] AI
-  - DOMAIN-SUFFIX,grok.com,[08] AI
-  - DOMAIN-SUFFIX,deepseek.com,[08] AI
-  - DOMAIN-SUFFIX,qwen.ai,[08] AI
-  - DOMAIN-SUFFIX,tongyi.aliyun.com,[08] AI
-  - DOMAIN-SUFFIX,z.ai,[08] AI
-  - DOMAIN-SUFFIX,chatglm.cn,[08] AI
-  - DOMAIN-SUFFIX,bigmodel.cn,[08] AI
-  - DOMAIN-SUFFIX,kimi.ai,[08] AI
-  - DOMAIN-SUFFIX,kimi.moonshot.cn,[08] AI
-  - DOMAIN-SUFFIX,moonshot.cn,[08] AI
-  - DOMAIN-SUFFIX,doubao.com,[08] AI
-  - DOMAIN-SUFFIX,coze.com,[08] AI
-  - DOMAIN-SUFFIX,perplexity.ai,[08] AI
-  - DOMAIN-SUFFIX,cursor.sh,[08] AI
-  - DOMAIN-SUFFIX,cursor.com,[08] AI
-  - DOMAIN-SUFFIX,codeium.com,[08] AI
-  - DOMAIN-SUFFIX,windsurf.com,[08] AI
+  - PROCESS-NAME,Antigravity.exe,[09] AI
+  - PROCESS-NAME,Antigravity,[09] AI
+  - PROCESS-NAME,Cursor.exe,[09] AI
+  - PROCESS-NAME,Cursor,[09] AI
+  - PROCESS-NAME,Windsurf.exe,[09] AI
+  - PROCESS-NAME,Windsurf,[09] AI
+  - PROCESS-NAME,Claude.exe,[09] AI
+  - PROCESS-NAME,Claude,[09] AI
+  - PROCESS-NAME,codex.exe,[09] AI
+  - PROCESS-NAME,codex,[09] AI
+  - PROCESS-NAME,hermes.exe,[09] AI
+  - PROCESS-NAME,hermes,[09] AI
+  - RULE-SET,OpenAI_BM7,[09] AI
+  - RULE-SET,Claude_BM7,[09] AI
+  - RULE-SET,Gemini_BM7,[09] AI
+  - DOMAIN-SUFFIX,chatgpt.com,[09] AI
+  - DOMAIN-SUFFIX,openai.com,[09] AI
+  - DOMAIN-SUFFIX,oaistatic.com,[09] AI
+  - DOMAIN-SUFFIX,oaiusercontent.com,[09] AI
+  - DOMAIN-SUFFIX,anthropic.com,[09] AI
+  - DOMAIN-SUFFIX,claude.ai,[09] AI
+  - DOMAIN-SUFFIX,gemini.google.com,[09] AI
+  - DOMAIN-SUFFIX,aistudio.google.com,[09] AI
+  - DOMAIN-SUFFIX,deepmind.com,[09] AI
+  - DOMAIN-SUFFIX,x.ai,[09] AI
+  - DOMAIN-SUFFIX,grok.com,[09] AI
+  - DOMAIN-SUFFIX,deepseek.com,[09] AI
+  - DOMAIN-SUFFIX,qwen.ai,[09] AI
+  - DOMAIN-SUFFIX,tongyi.aliyun.com,[09] AI
+  - DOMAIN-SUFFIX,z.ai,[09] AI
+  - DOMAIN-SUFFIX,chatglm.cn,[09] AI
+  - DOMAIN-SUFFIX,bigmodel.cn,[09] AI
+  - DOMAIN-SUFFIX,kimi.ai,[09] AI
+  - DOMAIN-SUFFIX,kimi.moonshot.cn,[09] AI
+  - DOMAIN-SUFFIX,moonshot.cn,[09] AI
+  - DOMAIN-SUFFIX,doubao.com,[09] AI
+  - DOMAIN-SUFFIX,coze.com,[09] AI
+  - DOMAIN-SUFFIX,perplexity.ai,[09] AI
+  - DOMAIN-SUFFIX,cursor.sh,[09] AI
+  - DOMAIN-SUFFIX,cursor.com,[09] AI
+  - DOMAIN-SUFFIX,codeium.com,[09] AI
+  - DOMAIN-SUFFIX,windsurf.com,[09] AI
 
   # --- [第四优先级] 常用服务分流 ---
-  - RULE-SET,YouTube_BM7,[07] YouTube
-  - RULE-SET,Telegram_BM7,[06] Telegram
-  - PROCESS-NAME,com.google.android.gms,[05] Google
-  - PROCESS-NAME,com.google.android.gsf,[05] Google
-  - PROCESS-NAME,com.android.vending,[05] Google
-  - DOMAIN-SUFFIX,googleapis.com,[05] Google
-  - DOMAIN-SUFFIX,gstatic.com,[05] Google
-  - DOMAIN-SUFFIX,googleusercontent.com,[05] Google
-  - DOMAIN-SUFFIX,googlevideo.com,[05] Google
-  - DOMAIN-SUFFIX,ggpht.com,[05] Google
-  - RULE-SET,Google_BM7,[05] Google
+  - RULE-SET,YouTube_BM7,[08] YouTube
+  - RULE-SET,Telegram_BM7,[07] Telegram
+  - PROCESS-NAME,com.google.android.gms,[06] Google
+  - PROCESS-NAME,com.google.android.gsf,[06] Google
+  - PROCESS-NAME,com.android.vending,[06] Google
+  - DOMAIN-SUFFIX,googleapis.com,[06] Google
+  - DOMAIN-SUFFIX,gstatic.com,[06] Google
+  - DOMAIN-SUFFIX,googleusercontent.com,[06] Google
+  - DOMAIN-SUFFIX,googlevideo.com,[06] Google
+  - DOMAIN-SUFFIX,ggpht.com,[06] Google
+  - RULE-SET,Google_BM7,[06] Google
 
   # --- [第五优先级] 广告拦截、私有局域网、Apple/iCloud 与国内直连 ---
-  - RULE-SET,Reject_Loyal,[11] Reject
-  - RULE-SET,Private_Loyal,[10] Direct
-  - RULE-SET,Apple_BM7,[10] Direct
-  - RULE-SET,iCloud_BM7,[10] Direct
-  - RULE-SET,Direct_Loyal,[10] Direct
-  - RULE-SET,China_BM7,[10] Direct
-  - GEOIP,PRIVATE,[10] Direct,no-resolve
-  - GEOIP,CN,[10] Direct
+  - RULE-SET,Reject_Loyal,[12] Reject
+  - RULE-SET,Private_Loyal,[11] Direct
+  - RULE-SET,Apple_BM7,[11] Direct
+  - RULE-SET,iCloud_BM7,[11] Direct
+  - RULE-SET,Direct_Loyal,[11] Direct
+  - RULE-SET,China_BM7,[11] Direct
+  - GEOIP,PRIVATE,[11] Direct,no-resolve
+  - GEOIP,CN,[11] Direct
 
   # --- [最终兜底] ---
-  - MATCH,[09] CatchAll
+  - MATCH,[10] CatchAll
