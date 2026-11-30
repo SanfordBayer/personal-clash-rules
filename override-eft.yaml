@@ -2,11 +2,10 @@ mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
-ipv6: true
+ipv6: false
 unified-delay: true
 tcp-concurrent: true
 find-process-mode: always
-global-client-fingerprint: chrome
 
 profile:
   store-selected: true
@@ -46,7 +45,7 @@ sniffer:
 
 dns:
   enable: true
-  ipv6: true
+  ipv6: false
   listen: 0.0.0.0:1053
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
@@ -157,7 +156,7 @@ proxy-groups:
   - name: "[07] AI"
     type: url-test
     include-all: true
-    filter: "(?i)us|jp|sg|tw|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan"
+    filter: "(?i)(?<![a-z])(us|jp|sg|tw)(?![a-z])|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -166,7 +165,7 @@ proxy-groups:
   - name: "[08] 俄区"
     type: select
     include-all: true
-    filter: "(?i)ru|俄|莫斯科|圣彼得堡|哈萨克|kz|独联体|Russia|Moscow|Kazakhstan"
+    filter: "(?i)俄罗斯|俄国|莫斯科|圣彼得堡|哈萨克|独联体|(?<![a-z])(ru|kz)(?![a-z])|Russia|Moscow|Kazakhstan"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
 
   - name: "[09] EFT-Auth"
@@ -209,7 +208,7 @@ proxy-groups:
   - name: "[13] 新加坡"
     type: url-test
     include-all: true
-    filter: "(?i)新|坡|sg|singapore"
+    filter: "(?i)新加坡|狮城|(?<![a-z])sg(?![a-z])|singapore"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -218,7 +217,7 @@ proxy-groups:
   - name: "[14] 日本"
     type: url-test
     include-all: true
-    filter: "(?i)日|东京|大阪|jp|japan"
+    filter: "(?i)日本|东京|大阪|(?<![a-z])jp(?![a-z])|japan"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -227,7 +226,7 @@ proxy-groups:
   - name: "[15] 美国"
     type: url-test
     include-all: true
-    filter: "(?i)美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|us|united states"
+    filter: "(?i)美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(?<![a-z])us(?![a-z])|united states|america"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -236,7 +235,7 @@ proxy-groups:
   - name: "[16] 台湾"
     type: url-test
     include-all: true
-    filter: "(?i)台|新北|彰化|tw|taiwan"
+    filter: "(?i)台湾|台北|新北|彰化|(?<![a-z])tw(?![a-z])|taiwan"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -245,7 +244,7 @@ proxy-groups:
   - name: "[17] 其他"
     type: url-test
     include-all: true
-    filter: "^(?!.*(?i)(港|hk|hongkong|hong kong|新|坡|sg|singapore|日|东京|大阪|jp|japan|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|us|united states|台|新北|彰化|tw|taiwan)).*$"
+    filter: "(?i)^(?!.*(港|(?<![a-z])hk(?![a-z])|hongkong|hong kong|新加坡|狮城|(?<![a-z])sg(?![a-z])|singapore|日本|东京|大阪|(?<![a-z])jp(?![a-z])|japan|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(?<![a-z])us(?![a-z])|united states|america|台湾|台北|新北|彰化|(?<![a-z])tw(?![a-z])|taiwan)).*$"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置"
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -347,6 +346,11 @@ rule-providers:
     interval: 86400
 
 rules:
+  # --- [防泄露] 拒绝 STUN/TURN 探测，防止 WebRTC 暴露真实公网 IP ---
+  - DOMAIN-KEYWORD,stun,REJECT
+  - DOMAIN-KEYWORD,turn,REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,19302)),REJECT
+
   # --- [最高优先级] 塔科夫游戏 UDP 与认证双线分流 ---
   - AND,((PROCESS-NAME,EscapeFromTarkov.exe),(NETWORK,UDP)),[10] EFT-Raid
   - AND,((PROCESS-NAME,EscapeFromTarkov_BE.exe),(NETWORK,UDP)),[10] EFT-Raid
