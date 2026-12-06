@@ -92,6 +92,7 @@ dns:
     - +.battleye.com
     - +.battlestategames.com
     - +.tarkov.com
+    - +.eft-project.com
 
 proxy-groups:
   - name: "[01] Proxy"
