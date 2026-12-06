@@ -114,13 +114,16 @@ proxy-groups:
       - "[04] AutoTest"
       - DIRECT
 
-  # 俄区验证：启动器、登录、BattlEye 与游戏 TCP 走俄罗斯/独联体节点，
-  # 通过购买地区（RUS）检查，避免报错 103003。
+  # 俄区验证：启动器、登录、BattlEye 与游戏 TCP 走此组，
+  # 请手动选择俄罗斯/独联体或可过 RUS 地区检查的节点，避免报错 103003。
   - name: "[03] RU-Auth"
     type: select
     include-all: true
-    filter: "(?i)俄罗斯|俄国|莫斯科|圣彼得堡|哈萨克|独联体|(?<![a-z])(ru|kz)(?![a-z])|Russia|Moscow|Kazakhstan"
     exclude-filter: "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|(?<![a-z])Test|备用|到期|重置"
+    proxies:
+      - "[01] Proxy"
+      - "[04] AutoTest"
+      - DIRECT
 
   - name: "[04] AutoTest"
     type: url-test
