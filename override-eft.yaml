@@ -281,18 +281,16 @@ rules:
   - DOMAIN-KEYWORD,turn,REJECT
   - AND,((NETWORK,UDP),(DST-PORT,19302)),REJECT
 
-  # --- [最高优先级] 逃离塔科夫：对局 UDP 走 [02] Game，启动器/登录/验证走 [03] RU-Auth ---
-  - AND,((PROCESS-NAME,EscapeFromTarkov.exe),(NETWORK,UDP)),[02] Game
-  - AND,((PROCESS-NAME,EscapeFromTarkov_BE.exe),(NETWORK,UDP)),[02] Game
-  - PROCESS-NAME,EscapeFromTarkov.exe,[03] RU-Auth
-  - PROCESS-NAME,EscapeFromTarkov_BE.exe,[03] RU-Auth
-  - PROCESS-NAME,BEService.exe,[03] RU-Auth
-  - PROCESS-NAME,BEService_x64.exe,[03] RU-Auth
-  - PROCESS-NAME,BsgLauncher.exe,[03] RU-Auth
+  # --- [最高优先级] 逃离塔科夫：认证域名与启动器走 [03] RU-Auth，游戏本体整体走 [02] Game ---
   - DOMAIN-SUFFIX,escapefromtarkov.com,[03] RU-Auth
   - DOMAIN-SUFFIX,battlestategames.com,[03] RU-Auth
   - DOMAIN-SUFFIX,tarkov.com,[03] RU-Auth
   - DOMAIN-SUFFIX,eft-project.com,[03] RU-Auth
+  - PROCESS-NAME,BsgLauncher.exe,[03] RU-Auth
+  - PROCESS-NAME,BEService.exe,[03] RU-Auth
+  - PROCESS-NAME,BEService_x64.exe,[03] RU-Auth
+  - PROCESS-NAME,EscapeFromTarkov.exe,[02] Game
+  - PROCESS-NAME,EscapeFromTarkov_BE.exe,[02] Game
 
   # --- [第二优先级] 特殊覆盖 ---
   - DOMAIN,gateway.icloud.com.cn,[01] Proxy
