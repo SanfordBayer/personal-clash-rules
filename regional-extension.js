@@ -1,9 +1,8 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.7
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.8
  * 修复重点：
+ * - 修复 [09] AI 与各地区策略组正则缩写词边界匹配（防 Russia/Australia 等误分类）
  * - 恢复 STUN/TURN 拦截规则（DOMAIN-KEYWORD stun/turn 与 UDP 19302），防止 WebRTC 泄露真实公网 IP
- * - 恢复海外加密 DNS (1.1.1.1 / 8.8.4.4) 作为默认 nameserver，彻底根除阿里/移动 DNS 泄露
- * - 配合 direct-nameserver 与 respect-rules: true，实现国内域名本地秒解析、海外域名 100% 远端代理解析
  */
 
 function main(config) {
@@ -163,7 +162,7 @@ function main(config) {
       interval: 120,
       tolerance: 50,
       "include-all": true,
-      filter: "(?i)us|jp|sg|tw|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan"
+      filter: "(?i)(?<![a-z])(us|jp|sg|tw)(?![a-z])|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan"
     },
     {
       name: "[10] Kark",
@@ -179,7 +178,7 @@ function main(config) {
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)hk|香港|Hong Kong"
+      filter: "(?i)(?<![a-z])hk(?![a-z])|香港|Hong Kong"
     },
     {
       name: "[12] 新加坡",
@@ -188,7 +187,7 @@ function main(config) {
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)sg|新加坡|Singapore"
+      filter: "(?i)(?<![a-z])sg(?![a-z])|新加坡|Singapore"
     },
     {
       name: "[13] 日本",
@@ -197,7 +196,7 @@ function main(config) {
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)jp|日本|Japan"
+      filter: "(?i)(?<![a-z])jp(?![a-z])|日本|Japan"
     },
     {
       name: "[14] 美国",
@@ -206,7 +205,7 @@ function main(config) {
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)us|美国|United States|America"
+      filter: "(?i)(?<![a-z])us(?![a-z])|美国|United States|America"
     },
     {
       name: "[15] 台湾",
@@ -215,7 +214,7 @@ function main(config) {
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)tw|台湾|Taiwan"
+      filter: "(?i)(?<![a-z])tw(?![a-z])|台湾|Taiwan"
     },
     {
       name: "[16] 其他",
@@ -224,7 +223,7 @@ function main(config) {
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "^(?i)(?!.*(hk|sg|jp|us|tw|香港|新加坡|日本|美国|台湾|官网|套餐|流量|到期|剩余)).*$"
+      filter: "^(?i)(?!.*((?<![a-z])(hk|sg|jp|us|tw)(?![a-z])|香港|新加坡|日本|美国|台湾|官网|套餐|流量|到期|剩余)).*$"
     },
     {
       name: "[17] CatchAll",

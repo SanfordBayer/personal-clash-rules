@@ -1,4 +1,4 @@
-# v1.6.7 - 防泄露修复版（恢复 STUN/TURN 拦截，防 WebRTC 泄露公网 IP；海外加密 DNS 防 DNS 泄露）
+# v1.6.8 - 修复地区节点正则精确匹配（防 Russia/Australia/新北/俄勒冈 等误分类）
 mixed-port: 7890
 socks-port: 7891
 allow-lan: true
@@ -71,14 +71,14 @@ proxy-groups:
   - {name: "[06] PikPak", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '^(?i)(?!.*(官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置)).*$'}
   - {name: "[07] Twitter", type: url-test, url: 'https://www.google.com/generate_204', interval: 120, tolerance: 50, include-all: true, filter: '^(?i)(?!.*(官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置)).*$'}
   - {name: "[08] YouTube", type: url-test, url: 'https://www.google.com/generate_204', interval: 120, tolerance: 50, include-all: true, filter: '^(?i)(?!.*(官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置)).*$'}
-  - {name: "[09] AI", type: url-test, url: 'https://www.google.com/generate_204', interval: 120, tolerance: 50, include-all: true, filter: '(?i)us|jp|sg|tw|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan'}
+  - {name: "[09] AI", type: url-test, url: 'https://www.google.com/generate_204', interval: 120, tolerance: 50, include-all: true, filter: '(?i)(?<![a-z])(us|jp|sg|tw)(?![a-z])|美国|日本|新加坡|台湾|United States|Japan|Singapore|Taiwan'}
   - {name: "[10] Kark", type: select, include-all: true, proxies: ["[16] 其他", "[12] 新加坡", "[11] 香港", "[13] 日本", "[15] 台湾", "[14] 美国", "[01] Proxy", "DIRECT"], filter: '^(?i)(?!.*(官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置)).*$'}
-  - {name: "[11] 香港", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)hk|香港|Hong Kong'}
-  - {name: "[12] 新加坡", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)sg|新加坡|Singapore'}
-  - {name: "[13] 日本", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)jp|日本|Japan'}
-  - {name: "[14] 美国", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)us|美国|United States|America'}
-  - {name: "[15] 台湾", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)tw|台湾|Taiwan'}
-  - {name: "[16] 其他", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '^(?i)(?!.*(hk|sg|jp|us|tw|香港|新加坡|日本|美国|台湾|官网|套餐|流量|到期|剩余)).*$'}
+  - {name: "[11] 香港", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)(?<![a-z])hk(?![a-z])|香港|Hong Kong'}
+  - {name: "[12] 新加坡", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)(?<![a-z])sg(?![a-z])|新加坡|Singapore'}
+  - {name: "[13] 日本", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)(?<![a-z])jp(?![a-z])|日本|Japan'}
+  - {name: "[14] 美国", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)(?<![a-z])us(?![a-z])|美国|United States|America'}
+  - {name: "[15] 台湾", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '(?i)(?<![a-z])tw(?![a-z])|台湾|Taiwan'}
+  - {name: "[16] 其他", type: url-test, url: 'https://www.google.com/generate_204', interval: 300, tolerance: 100, include-all: true, filter: '^(?i)(?!.*((?<![a-z])(hk|sg|jp|us|tw)(?![a-z])|香港|新加坡|日本|美国|台湾|官网|套餐|流量|到期|剩余)).*$'}
   - {name: "[17] CatchAll", type: select, proxies: ["[01] Proxy", "[02] AutoTest", "DIRECT"]}
   - {name: "[18] Direct", type: select, proxies: ["DIRECT", "[01] Proxy"]}
   - {name: "[19] Reject", type: select, proxies: ["REJECT", "DIRECT"]}
