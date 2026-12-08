@@ -1,6 +1,7 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.9
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.10
  * 修复重点：
+ * - 补全塔科夫 .ru 域名 DIRECT 放行与 fake-ip-filter（修复 gw-pvp.escapefromtarkov.ru 403）
  * - 新增逃离塔科夫进程与域名 DIRECT 放行及 fake-ip-filter（兼容雷神加速器，防系统代理误送美国节点）
  * - 修复 [09] AI 与各地区策略组正则缩写词边界匹配（防 Russia/Australia 等误分类）
  * - 恢复 STUN/TURN 拦截规则（DOMAIN-KEYWORD stun/turn 与 UDP 19302），防止 WebRTC 泄露真实公网 IP
@@ -80,8 +81,11 @@ function main(config) {
         "swscan.apple.com",
         "swquery.apple.com",
         "+.escapefromtarkov.com",
+        "+.escapefromtarkov.ru",
         "+.battlestategames.com",
+        "+.battlestategames.ru",
         "+.tarkov.com",
+        "+.tarkov.ru",
         "+.eft-project.com",
         "+.battleye.com"
       ],
@@ -273,8 +277,11 @@ function main(config) {
     "PROCESS-NAME,BEService.exe,DIRECT",
     "PROCESS-NAME,BEService_x64.exe,DIRECT",
     "DOMAIN-SUFFIX,escapefromtarkov.com,DIRECT",
+    "DOMAIN-SUFFIX,escapefromtarkov.ru,DIRECT",
     "DOMAIN-SUFFIX,battlestategames.com,DIRECT",
+    "DOMAIN-SUFFIX,battlestategames.ru,DIRECT",
     "DOMAIN-SUFFIX,tarkov.com,DIRECT",
+    "DOMAIN-SUFFIX,tarkov.ru,DIRECT",
     "DOMAIN-SUFFIX,eft-project.com,DIRECT",
 
     // 1. 桌面端与 Android AI 进程规则

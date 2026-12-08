@@ -1,4 +1,4 @@
-# v1.6.9 - 主规则新增塔科夫进程与域名 DIRECT 放行（兼容雷神加速器，防系统代理误送美国节点）
+# v1.6.10 - 补全塔科夫 .ru 域名 DIRECT 放行与 fake-ip-filter（修复 gw-pvp.escapefromtarkov.ru 被代理拦截报 403）
 mixed-port: 7890
 socks-port: 7891
 allow-lan: true
@@ -58,8 +58,11 @@ dns:
     - 'swscan.apple.com'
     - 'swquery.apple.com'
     - '+.escapefromtarkov.com'
+    - '+.escapefromtarkov.ru'
     - '+.battlestategames.com'
+    - '+.battlestategames.ru'
     - '+.tarkov.com'
+    - '+.tarkov.ru'
     - '+.eft-project.com'
     - '+.battleye.com'
   default-nameserver: [223.5.5.5, 119.29.29.29]
@@ -118,8 +121,11 @@ rules:
   - PROCESS-NAME,BEService.exe,DIRECT
   - PROCESS-NAME,BEService_x64.exe,DIRECT
   - DOMAIN-SUFFIX,escapefromtarkov.com,DIRECT
+  - DOMAIN-SUFFIX,escapefromtarkov.ru,DIRECT
   - DOMAIN-SUFFIX,battlestategames.com,DIRECT
+  - DOMAIN-SUFFIX,battlestategames.ru,DIRECT
   - DOMAIN-SUFFIX,tarkov.com,DIRECT
+  - DOMAIN-SUFFIX,tarkov.ru,DIRECT
   - DOMAIN-SUFFIX,eft-project.com,DIRECT
 
   # 1. AI 与桌面端进程规则
