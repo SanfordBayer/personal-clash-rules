@@ -1,6 +1,7 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.8
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.9
  * 修复重点：
+ * - 新增逃离塔科夫进程与域名 DIRECT 放行及 fake-ip-filter（兼容雷神加速器，防系统代理误送美国节点）
  * - 修复 [09] AI 与各地区策略组正则缩写词边界匹配（防 Russia/Australia 等误分类）
  * - 恢复 STUN/TURN 拦截规则（DOMAIN-KEYWORD stun/turn 与 UDP 19302），防止 WebRTC 泄露真实公网 IP
  */
@@ -77,7 +78,12 @@ function main(config) {
         "+.push.apple.com",
         "mesu.apple.com",
         "swscan.apple.com",
-        "swquery.apple.com"
+        "swquery.apple.com",
+        "+.escapefromtarkov.com",
+        "+.battlestategames.com",
+        "+.tarkov.com",
+        "+.eft-project.com",
+        "+.battleye.com"
       ],
       "default-nameserver": ["223.5.5.5", "119.29.29.29"],
       "nameserver": ["https://1.1.1.1/dns-query", "https://8.8.4.4/dns-query"],
@@ -259,6 +265,17 @@ function main(config) {
     "DOMAIN-KEYWORD,stun,REJECT",
     "DOMAIN-KEYWORD,turn,REJECT",
     "AND,((NETWORK,UDP),(DST-PORT,19302)),REJECT",
+
+    // 0.5 逃离塔科夫与反作弊直连放行（交由雷神等加速器接管，避免 Clash 代理误送美/港节点）
+    "PROCESS-NAME,BsgLauncher.exe,DIRECT",
+    "PROCESS-NAME,EscapeFromTarkov.exe,DIRECT",
+    "PROCESS-NAME,EscapeFromTarkov_BE.exe,DIRECT",
+    "PROCESS-NAME,BEService.exe,DIRECT",
+    "PROCESS-NAME,BEService_x64.exe,DIRECT",
+    "DOMAIN-SUFFIX,escapefromtarkov.com,DIRECT",
+    "DOMAIN-SUFFIX,battlestategames.com,DIRECT",
+    "DOMAIN-SUFFIX,tarkov.com,DIRECT",
+    "DOMAIN-SUFFIX,eft-project.com,DIRECT",
 
     // 1. 桌面端与 Android AI 进程规则
     "PROCESS-NAME,Antigravity,[09] AI",

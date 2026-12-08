@@ -1,4 +1,4 @@
-# v1.6.8 - 修复地区节点正则精确匹配（防 Russia/Australia/新北/俄勒冈 等误分类）
+# v1.6.9 - 主规则新增塔科夫进程与域名 DIRECT 放行（兼容雷神加速器，防系统代理误送美国节点）
 mixed-port: 7890
 socks-port: 7891
 allow-lan: true
@@ -57,6 +57,11 @@ dns:
     - 'mesu.apple.com'
     - 'swscan.apple.com'
     - 'swquery.apple.com'
+    - '+.escapefromtarkov.com'
+    - '+.battlestategames.com'
+    - '+.tarkov.com'
+    - '+.eft-project.com'
+    - '+.battleye.com'
   default-nameserver: [223.5.5.5, 119.29.29.29]
   nameserver: ['https://1.1.1.1/dns-query', 'https://8.8.4.4/dns-query']
   proxy-server-nameserver: ['https://223.5.5.5/dns-query']
@@ -105,6 +110,17 @@ rules:
   - DOMAIN-KEYWORD,stun,REJECT
   - DOMAIN-KEYWORD,turn,REJECT
   - AND,((NETWORK,UDP),(DST-PORT,19302)),REJECT
+
+  # 0.5 逃离塔科夫与反作弊直连放行（交由雷神等加速器接管，避免 Clash 代理误送美/港节点）
+  - PROCESS-NAME,BsgLauncher.exe,DIRECT
+  - PROCESS-NAME,EscapeFromTarkov.exe,DIRECT
+  - PROCESS-NAME,EscapeFromTarkov_BE.exe,DIRECT
+  - PROCESS-NAME,BEService.exe,DIRECT
+  - PROCESS-NAME,BEService_x64.exe,DIRECT
+  - DOMAIN-SUFFIX,escapefromtarkov.com,DIRECT
+  - DOMAIN-SUFFIX,battlestategames.com,DIRECT
+  - DOMAIN-SUFFIX,tarkov.com,DIRECT
+  - DOMAIN-SUFFIX,eft-project.com,DIRECT
 
   # 1. AI 与桌面端进程规则
   - PROCESS-NAME,Antigravity,[09] AI
