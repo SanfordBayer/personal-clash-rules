@@ -1,0 +1,7 @@
+# mihomo runtime artifacts
+cache.db
+geoip.metadb
+*.metadb
+GeoSite.dat
+*.dat
+ruleset/
