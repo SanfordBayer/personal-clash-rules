@@ -1,19 +1,20 @@
-# v1.0.0 - 轻量通用版（自动测速 / 故障转移 / 负载均衡 / DNS 防泄漏 / 广告拦截）
+# v1.2.0 - 轻量通用版（IPv4/IPv6 双栈分流、自动测速、故障转移、负载均衡、DNS 防泄漏、广告拦截）
 # 已移除：地区分组、AI 与游戏等特殊分流、进程规则、地区节点正则、Apple/iCloud 专用组
 # 用途：通用轻量配置，适合手机与低配设备，或只需基础分流加防泄漏的场景
+# 说明：IPv6 需要真实 AAAA 记录才能生效，故用 redir-host 而非 fake-ip；
+#       fake-ip 在 mihomo 下对 AAAA 查询返回空，等于关闭了 IPv6 访问。
 mixed-port: 7890
 socks-port: 7891
 allow-lan: true
 bind-address: '*'
 mode: rule
 log-level: info
-ipv6: false
+ipv6: true
 tcp-concurrent: true
 unified-delay: true
 
 profile:
   store-selected: true
-  store-fake-ip: true
 
 tun:
   enable: true
@@ -22,6 +23,7 @@ tun:
   dns-hijack: ["any:53", "tcp://any:53", "any:853"]
   auto-route: true
   auto-detect-interface: true
+  inet6-address: ['fdfe:dcba:9876::1/126']
   mtu: 1500
 
 sniffer:
@@ -40,19 +42,9 @@ sniffer:
 dns:
   enable: true
   listen: 0.0.0.0:1053
-  ipv6: false
+  ipv6: true
   respect-rules: true
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  fake-ip-filter:
-    - '+.lan'
-    - '+.local'
-    - '+.msftconnecttest.com'
-    - '+.msftncsi.com'
-    - 'time.*.com'
-    - 'time.*.gov'
-    - 'pool.ntp.org'
-    - '+.push.apple.com'
+  enhanced-mode: redir-host
   default-nameserver: [223.5.5.5, 119.29.29.29]
   nameserver: ['https://1.1.1.1/dns-query', 'https://8.8.4.4/dns-query']
   proxy-server-nameserver: ['https://223.5.5.5/dns-query']
@@ -78,6 +70,10 @@ rules:
   - DOMAIN-KEYWORD,stun,REJECT
   - DOMAIN-KEYWORD,turn,REJECT
   - AND,((NETWORK,UDP),(DST-PORT,19302)),REJECT
+  # IPv6 局域网与链路本地直连（v6 主干分流由下方 GEOIP,CN 与 MATCH 兜底）
+  - IP-CIDR6,fe80::/10,[06] Direct,no-resolve
+  - IP-CIDR6,fc00::/7,[06] Direct,no-resolve
+  - IP-CIDR6,::1/128,[06] Direct,no-resolve
   # 广告拦截与基础分流
   - RULE-SET,reject,[07] Reject
   - RULE-SET,proxy,[01] Proxy
