@@ -1,6 +1,7 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.6.10
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.0
  * 修复重点：
+ * - 地区分组改为大洲划分（亚洲 / 美洲 / 欧洲），19 组精简为 16 组
  * - 补全塔科夫 .ru 域名 DIRECT 放行与 fake-ip-filter（修复 gw-pvp.escapefromtarkov.ru 403）
  * - 新增逃离塔科夫进程与域名 DIRECT 放行及 fake-ip-filter（兼容雷神加速器，防系统代理误送美国节点）
  * - 修复 [09] AI 与各地区策略组正则缩写词边界匹配（防 Russia/Australia 等误分类）
@@ -97,6 +98,7 @@ function main(config) {
   });
 
   const commonExcludeFilter = "^(?i)(?!.*(官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置)).*$";
+  const junkNameFilter = "(?i)官网|套餐|流量|异常|剩余|过期|失效|维护|高倍|倍率|测试|Test|备用|到期|重置";
 
   // 3. 策略组覆写
   config["proxy-groups"] = [
@@ -104,7 +106,7 @@ function main(config) {
       name: "[01] Proxy",
       type: "select",
       "include-all": true,
-      proxies: ["[02] AutoTest", "[03] Failover", "[11] 香港", "[12] 新加坡", "[13] 日本", "[14] 美国", "[15] 台湾", "[16] 其他", "DIRECT"]
+      proxies: ["[02] AutoTest", "[03] Failover", "[11] 亚洲", "[12] 美洲", "[13] 欧洲", "DIRECT"]
     },
     {
       name: "[02] AutoTest",
@@ -126,7 +128,7 @@ function main(config) {
     {
       name: "[04] Google",
       type: "select",
-      proxies: ["[01] Proxy", "[02] AutoTest", "[12] 新加坡", "[14] 美国", "[13] 日本", "DIRECT"],
+      proxies: ["[01] Proxy", "[02] AutoTest", "[11] 亚洲", "[12] 美洲", "[13] 欧洲", "DIRECT"],
       "include-all": true
     },
     {
@@ -178,70 +180,46 @@ function main(config) {
       name: "[10] Kark",
       type: "select",
       "include-all": true,
-      proxies: ["[16] 其他", "[12] 新加坡", "[11] 香港", "[13] 日本", "[15] 台湾", "[14] 美国", "[01] Proxy", "DIRECT"],
+      proxies: ["[11] 亚洲", "[12] 美洲", "[13] 欧洲", "[01] Proxy", "DIRECT"],
       filter: commonExcludeFilter
     },
     {
-      name: "[11] 香港",
+      name: "[11] 亚洲",
       type: "url-test",
       url: "https://www.google.com/generate_204",
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)(?<![a-z])hk(?![a-z])|香港|Hong Kong"
+      "exclude-filter": junkNameFilter,
+      filter: "(?i)香港|台湾|台北|新北|日本|东京|大阪|韩国|首尔|新加坡|狮城|马来西亚|吉隆坡|泰国|曼谷|越南|菲律宾|马尼拉|印尼|印度尼西亚|雅加达|印度|孟买|巴基斯坦|孟加拉|斯里兰卡|尼泊尔|蒙古|哈萨克|乌兹别克|以色列|沙特|阿联酋|迪拜|卡塔尔|科威特|巴林|阿曼|伊朗|伊拉克|约旦|黎巴嫩|土耳其|(?<![a-z])(hk|tw|jp|kr|sg|my|th|vn|ph|id|kz|ae|sa|il)(?![a-z])|Hong Kong|Taiwan|Japan|Tokyo|Osaka|Korea|Seoul|Singapore|Malaysia|Kuala|Thailand|Bangkok|Vietnam|Philippines|Manila|Indonesia|Jakarta|India|Mumbai|Pakistan|Bangladesh|Sri Lanka|Mongolia|Kazakh|Uzbek|Israel|Saudi|Dubai|Emirates|Qatar|Kuwait|Bahrain|Oman|Iran|Iraq|Turkey"
     },
     {
-      name: "[12] 新加坡",
+      name: "[12] 美洲",
       type: "url-test",
       url: "https://www.google.com/generate_204",
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)(?<![a-z])sg(?![a-z])|新加坡|Singapore"
+      "exclude-filter": junkNameFilter,
+      filter: "(?i)美国|洛杉矶|圣何塞|圣克拉拉|西雅图|达拉斯|凤凰城|波特兰|俄勒冈|费利蒙|硅谷|拉斯维加斯|纽约|芝加哥|迈阿密|亚特兰大|阿什本|加拿大|多伦多|温哥华|蒙特利尔|墨西哥|巴西|阿根廷|智利|哥伦比亚|秘鲁|委内瑞拉|厄瓜多尔|乌拉圭|巴拉圭|玻利维亚|巴拿马|哥斯达黎加|危地马拉|古巴|(?<![a-z])(us|ca|mx|br|ar|cl|co|pe)(?![a-z])|United States|America|Los Angeles|San Jose|Santa Clara|Seattle|Dallas|Phoenix|Portland|Oregon|Fremont|Silicon Valley|Las Vegas|New York|Chicago|Miami|Atlanta|Ashburn|Canada|Toronto|Vancouver|Montreal|Mexico|Brazil|Argentina|Chile|Colombia|Peru"
     },
     {
-      name: "[13] 日本",
+      name: "[13] 欧洲",
       type: "url-test",
       url: "https://www.google.com/generate_204",
       interval: 300,
       tolerance: 100,
       "include-all": true,
-      filter: "(?i)(?<![a-z])jp(?![a-z])|日本|Japan"
+      "exclude-filter": junkNameFilter,
+      filter: "(?i)英国|伦敦|德国|法兰克福|荷兰|阿姆斯特丹|法国|巴黎|意大利|米兰|西班牙|马德里|瑞典|斯德哥尔摩|瑞士|苏黎世|波兰|华沙|芬兰|赫尔辛基|挪威|丹麦|爱尔兰|都柏林|奥地利|维也纳|比利时|布鲁塞尔|捷克|布拉格|匈牙利|布达佩斯|罗马尼亚|保加利亚|希腊|葡萄牙|乌克兰|基辅|俄罗斯|莫斯科|圣彼得堡|白俄罗斯|塞尔维亚|克罗地亚|斯洛文尼亚|斯洛伐克|立陶宛|拉脱维亚|爱沙尼亚|冰岛|卢森堡|(?<![a-z])(uk|gb|de|nl|fr|es|se|ch|pl|fi|dk|ie|cz|hu|ro|bg|gr|pt|ua|ru|rs|hr|si|sk|lt|lv|ee|lu)(?![a-z])|United Kingdom|London|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|Italy|Milan|Spain|Madrid|Sweden|Stockholm|Switzerland|Zurich|Poland|Warsaw|Finland|Helsinki|Norway|Oslo|Denmark|Copenhagen|Ireland|Dublin|Austria|Vienna|Belgium|Brussels|Czech|Prague|Hungary|Budapest|Romania|Bulgaria|Greece|Portugal|Ukraine|Kyiv|Russia|Moscow|Serbia|Croatia|Lithuania|Latvia|Estonia|Iceland|Luxembourg"
     },
     {
-      name: "[14] 美国",
-      type: "url-test",
-      url: "https://www.google.com/generate_204",
-      interval: 300,
-      tolerance: 100,
-      "include-all": true,
-      filter: "(?i)(?<![a-z])us(?![a-z])|美国|United States|America"
-    },
-    {
-      name: "[15] 台湾",
-      type: "url-test",
-      url: "https://www.google.com/generate_204",
-      interval: 300,
-      tolerance: 100,
-      "include-all": true,
-      filter: "(?i)(?<![a-z])tw(?![a-z])|台湾|Taiwan"
-    },
-    {
-      name: "[16] 其他",
-      type: "url-test",
-      url: "https://www.google.com/generate_204",
-      interval: 300,
-      tolerance: 100,
-      "include-all": true,
-      filter: "^(?i)(?!.*((?<![a-z])(hk|sg|jp|us|tw)(?![a-z])|香港|新加坡|日本|美国|台湾|官网|套餐|流量|到期|剩余)).*$"
-    },
-    {
-      name: "[17] CatchAll",
+      name: "[14] CatchAll",
       type: "select",
       proxies: ["[01] Proxy", "[02] AutoTest", "DIRECT"]
     },
-    { name: "[18] Direct", type: "select", proxies: ["DIRECT", "[01] Proxy"] },
-    { name: "[19] Reject", type: "select", proxies: ["REJECT", "DIRECT"] }
+    { name: "[15] Direct", type: "select", proxies: ["DIRECT", "[01] Proxy"] },
+    { name: "[16] Reject", type: "select", proxies: ["REJECT", "DIRECT"] }
   ];
 
   // 4. 外部规则集覆写
@@ -393,7 +371,7 @@ function main(config) {
     "DOMAIN-SUFFIX,browserleaks.com,[01] Proxy",
 
     // 7. 外部规则集匹配
-    "RULE-SET,reject,[19] Reject",
+    "RULE-SET,reject,[16] Reject",
     "RULE-SET,ai,[09] AI",
     "RULE-SET,youtube,[08] YouTube",
     "RULE-SET,google,[04] Google",
@@ -401,18 +379,18 @@ function main(config) {
     "RULE-SET,telegramcidr,[05] Telegram,no-resolve",
     "RULE-SET,twitter,[07] Twitter",
     "RULE-SET,pikpak,[06] PikPak",
-    "RULE-SET,icloud,[18] Direct",
-    "RULE-SET,apple,[18] Direct",
+    "RULE-SET,icloud,[15] Direct",
+    "RULE-SET,apple,[15] Direct",
     "RULE-SET,proxy,[01] Proxy",
     "RULE-SET,gfw,[01] Proxy",
-    "RULE-SET,direct,[18] Direct",
-    "RULE-SET,lancidr,[18] Direct,no-resolve",
-    "RULE-SET,cncidr,[18] Direct,no-resolve",
+    "RULE-SET,direct,[15] Direct",
+    "RULE-SET,lancidr,[15] Direct,no-resolve",
+    "RULE-SET,cncidr,[15] Direct,no-resolve",
 
     // 8. 兜底规则
-    "GEOIP,LAN,[18] Direct,no-resolve",
-    "GEOIP,CN,[18] Direct,no-resolve",
-    "MATCH,[17] CatchAll"
+    "GEOIP,LAN,[15] Direct,no-resolve",
+    "GEOIP,CN,[15] Direct,no-resolve",
+    "MATCH,[14] CatchAll"
   ];
 
   return config;
