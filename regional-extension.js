@@ -1,6 +1,7 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.2
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.3
  * 修复重点：
+ * - Gemini 全家桶并入 [09] AI（引入 blackmatrix7 Gemini 规则集，避免与 [04] Google 混用出口）
  * - AI 规则组补齐国外主流模型与平台（Mistral / Cohere / Groq / Hugging Face / Copilot / OpenRouter 等）
  * - AI 规则组补充 Meta AI（meta.ai / ai.meta.com）与国模域名（chatglm、stepfun、minimax.io、kimi.ai 等）
  * - 地区分组改为大洲划分（亚洲 / 美洲 / 欧洲），19 组精简为 16 组
@@ -240,7 +241,8 @@ function main(config) {
     youtube: { type: "http", format: "yaml", interval: 86400, behavior: "classical", url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml" },
     google: { type: "http", format: "yaml", interval: 86400, behavior: "classical", url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml" },
     pikpak: { type: "http", format: "yaml", interval: 86400, behavior: "classical", url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PikPak/PikPak.yaml" },
-    ai: { type: "http", format: "yaml", interval: 86400, behavior: "classical", url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml" }
+    ai: { type: "http", format: "yaml", interval: 86400, behavior: "classical", url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml" },
+    gemini: { type: "http", format: "yaml", interval: 86400, behavior: "classical", url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.yaml" }
   };
 
   // 5. 分流规则覆写
@@ -379,6 +381,9 @@ function main(config) {
     "DOMAIN-SUFFIX,lumalabs.ai,[09] AI",
     "DOMAIN-SUFFIX,ideogram.ai,[09] AI",
     "DOMAIN-SUFFIX,klingai.com,[09] AI",
+    "DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,[09] AI",
+    "DOMAIN-SUFFIX,notebooklm.google,[09] AI",
+    "RULE-SET,gemini,[09] AI",
 
     // 4. 流媒体与社交网站（排在 Google 之前）
     "PROCESS-NAME,com.google.android.youtube,[08] YouTube",
