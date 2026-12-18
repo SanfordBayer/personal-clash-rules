@@ -1,6 +1,7 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.1
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.2
  * 修复重点：
+ * - AI 规则组补齐国外主流模型与平台（Mistral / Cohere / Groq / Hugging Face / Copilot / OpenRouter 等）
  * - AI 规则组补充 Meta AI（meta.ai / ai.meta.com）与国模域名（chatglm、stepfun、minimax.io、kimi.ai 等）
  * - 地区分组改为大洲划分（亚洲 / 美洲 / 欧洲），19 组精简为 16 组
  * - 补全塔科夫 .ru 域名 DIRECT 放行与 fake-ip-filter（修复 gw-pvp.escapefromtarkov.ru 403）
@@ -348,6 +349,36 @@ function main(config) {
     "DOMAIN-SUFFIX,hunyuan.tencent.com,[09] AI",
     "DOMAIN-SUFFIX,siliconflow.cn,[09] AI",
     "DOMAIN-SUFFIX,siliconflow.com,[09] AI",
+    // 3.1 国外主流 AI 模型与平台补充
+    "DOMAIN-SUFFIX,deepmind.google,[09] AI",
+    "DOMAIN-SUFFIX,deepmind.com,[09] AI",
+    "DOMAIN-SUFFIX,aiplatform.googleapis.com,[09] AI",
+    "DOMAIN-SUFFIX,notebooklm.google.com,[09] AI",
+    "DOMAIN-SUFFIX,copilot.microsoft.com,[09] AI",
+    "DOMAIN-SUFFIX,githubcopilot.com,[09] AI",
+    "DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com,[09] AI",
+    "DOMAIN-SUFFIX,openai.azure.com,[09] AI",
+    "DOMAIN-SUFFIX,mistral.ai,[09] AI",
+    "DOMAIN-SUFFIX,cohere.com,[09] AI",
+    "DOMAIN-SUFFIX,huggingface.co,[09] AI",
+    "DOMAIN-SUFFIX,hf.co,[09] AI",
+    "DOMAIN-SUFFIX,groq.com,[09] AI",
+    "DOMAIN-SUFFIX,together.ai,[09] AI",
+    "DOMAIN-SUFFIX,together.xyz,[09] AI",
+    "DOMAIN-SUFFIX,openrouter.ai,[09] AI",
+    "DOMAIN-SUFFIX,replicate.com,[09] AI",
+    "DOMAIN-SUFFIX,fireworks.ai,[09] AI",
+    "DOMAIN-SUFFIX,cerebras.ai,[09] AI",
+    "DOMAIN-SUFFIX,poe.com,[09] AI",
+    "DOMAIN-SUFFIX,character.ai,[09] AI",
+    "DOMAIN-SUFFIX,midjourney.com,[09] AI",
+    "DOMAIN-SUFFIX,stability.ai,[09] AI",
+    "DOMAIN-SUFFIX,runwayml.com,[09] AI",
+    "DOMAIN-SUFFIX,elevenlabs.io,[09] AI",
+    "DOMAIN-SUFFIX,suno.com,[09] AI",
+    "DOMAIN-SUFFIX,lumalabs.ai,[09] AI",
+    "DOMAIN-SUFFIX,ideogram.ai,[09] AI",
+    "DOMAIN-SUFFIX,klingai.com,[09] AI",
 
     // 4. 流媒体与社交网站（排在 Google 之前）
     "PROCESS-NAME,com.google.android.youtube,[08] YouTube",
