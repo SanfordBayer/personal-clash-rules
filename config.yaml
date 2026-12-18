@@ -1,4 +1,4 @@
-# v1.7.0 - 地区分组改为大洲划分（亚洲 / 美洲 / 欧洲），19 组精简为 16 组
+# v1.7.1 - AI 规则组补充 Meta AI 与国模域名（统一走 [09] AI，不走国内直连）
 mixed-port: 7890
 socks-port: 7891
 allow-lan: true
@@ -196,6 +196,20 @@ rules:
   - DOMAIN-SUFFIX,grok.com,[09] AI
   - DOMAIN-SUFFIX,perplexity.ai,[09] AI
   - DOMAIN-SUFFIX,deepseek.com,[09] AI
+  - DOMAIN-SUFFIX,meta.ai,[09] AI
+  - DOMAIN-SUFFIX,ai.meta.com,[09] AI
+  - DOMAIN-SUFFIX,chatglm.cn,[09] AI
+  - DOMAIN-SUFFIX,stepfun.com,[09] AI
+  - DOMAIN-SUFFIX,stepfun.cn,[09] AI
+  - DOMAIN-SUFFIX,minimax.io,[09] AI
+  - DOMAIN-SUFFIX,minimaxi.com,[09] AI
+  - DOMAIN-SUFFIX,kimi.ai,[09] AI
+  - DOMAIN-SUFFIX,lingyiwanwu.com,[09] AI
+  - DOMAIN-SUFFIX,yiyan.baidu.com,[09] AI
+  - DOMAIN-SUFFIX,yuanbao.tencent.com,[09] AI
+  - DOMAIN-SUFFIX,hunyuan.tencent.com,[09] AI
+  - DOMAIN-SUFFIX,siliconflow.cn,[09] AI
+  - DOMAIN-SUFFIX,siliconflow.com,[09] AI
 
   # 4. 流媒体与社交网站（排在 Google 之前）
   - PROCESS-NAME,com.google.android.youtube,[08] YouTube

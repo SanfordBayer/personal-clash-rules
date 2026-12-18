@@ -1,6 +1,7 @@
 /**
- * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.0
+ * Clash Meta (Mihomo) 四端全兼容防泄露终极版 v1.7.1
  * 修复重点：
+ * - AI 规则组补充 Meta AI（meta.ai / ai.meta.com）与国模域名（chatglm、stepfun、minimax.io、kimi.ai 等）
  * - 地区分组改为大洲划分（亚洲 / 美洲 / 欧洲），19 组精简为 16 组
  * - 补全塔科夫 .ru 域名 DIRECT 放行与 fake-ip-filter（修复 gw-pvp.escapefromtarkov.ru 403）
  * - 新增逃离塔科夫进程与域名 DIRECT 放行及 fake-ip-filter（兼容雷神加速器，防系统代理误送美国节点）
@@ -333,6 +334,20 @@ function main(config) {
     "DOMAIN-SUFFIX,grok.com,[09] AI",
     "DOMAIN-SUFFIX,perplexity.ai,[09] AI",
     "DOMAIN-SUFFIX,deepseek.com,[09] AI",
+    "DOMAIN-SUFFIX,meta.ai,[09] AI",
+    "DOMAIN-SUFFIX,ai.meta.com,[09] AI",
+    "DOMAIN-SUFFIX,chatglm.cn,[09] AI",
+    "DOMAIN-SUFFIX,stepfun.com,[09] AI",
+    "DOMAIN-SUFFIX,stepfun.cn,[09] AI",
+    "DOMAIN-SUFFIX,minimax.io,[09] AI",
+    "DOMAIN-SUFFIX,minimaxi.com,[09] AI",
+    "DOMAIN-SUFFIX,kimi.ai,[09] AI",
+    "DOMAIN-SUFFIX,lingyiwanwu.com,[09] AI",
+    "DOMAIN-SUFFIX,yiyan.baidu.com,[09] AI",
+    "DOMAIN-SUFFIX,yuanbao.tencent.com,[09] AI",
+    "DOMAIN-SUFFIX,hunyuan.tencent.com,[09] AI",
+    "DOMAIN-SUFFIX,siliconflow.cn,[09] AI",
+    "DOMAIN-SUFFIX,siliconflow.com,[09] AI",
 
     // 4. 流媒体与社交网站（排在 Google 之前）
     "PROCESS-NAME,com.google.android.youtube,[08] YouTube",
